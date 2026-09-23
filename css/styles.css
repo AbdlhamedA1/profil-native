@@ -1,0 +1,291 @@
+/**
+ * ABDLHAMED ABDLRADY — WORKSHOP DESIGN SYSTEM STYLESHEET
+ * 
+ * Theme: Permanent Dark-Only (#0D1B2A)
+ * Palette: Forest Green (#2E7D32), Lime (#8BC34A), Slate (#475569), 
+ *          Off-White (#F5F7FA), Accent Yellow (#FFC107 - sparingly).
+ */
+
+:root {
+  --bg-deep-navy: #0D1B2A;
+  --bg-surface-1: #112236;
+  --bg-surface-2: #162B44;
+  --bg-surface-3: #1D3554;
+  --border-subtle: #1F3857;
+  --border-focus: #2E7D32;
+  --brand-green: #2E7D32;
+  --brand-lime: #8BC34A;
+  --accent-yellow: #FFC107;
+  --text-primary: #FFFFFF;
+  --text-secondary: #F5F7FA;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  
+  --font-editorial: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Base Reset & Permanent Dark System */
+html {
+  background-color: var(--bg-deep-navy);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-deep-navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Font Family Helper Classes */
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Workshop Blueprint Background Pattern */
+.bg-workshop-grid {
+  background-image: 
+    linear-gradient(to right, rgba(31, 56, 87, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 56, 87, 0.25) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-workshop-dots {
+  background-image: radial-gradient(rgba(46, 125, 50, 0.22) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09131E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D3554;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-green);
+}
+
+/* Focus States for Maximum Accessibility (WCAG AAA compliant) */
+:focus-visible {
+  outline: 2px solid var(--brand-lime);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--brand-lime);
+  outline-offset: 3px;
+}
+
+/* Section Marker & Line Styles */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--brand-lime);
+  text-transform: uppercase;
+}
+
+.workshop-border {
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workshop-border:hover {
+  border-color: rgba(46, 125, 50, 0.6);
+}
+
+/* Editorial Project Row / Card Layouts */
+.project-card-editorial {
+  position: relative;
+  background-color: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card-editorial:hover {
+  border-color: var(--brand-green);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(46, 125, 50, 0.4);
+}
+
+/* Subtle Reticle Corners (Developer's Workshop) */
+.workshop-cadre {
+  position: relative;
+}
+
+.workshop-cadre::before,
+.workshop-cadre::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.workshop-cadre::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--brand-lime);
+  border-left: 2px solid var(--brand-lime);
+}
+
+.workshop-cadre::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--brand-lime);
+  border-right: 2px solid var(--brand-lime);
+}
+
+/* Terminal Component Styling */
+.terminal-window {
+  background-color: #08111A;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7);
+  font-family: var(--font-mono);
+}
+
+.terminal-header {
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: #0B1622;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: var(--brand-lime);
+  vertical-align: middle;
+  margin-left: 4px;
+  animation: cursor-blink 1s step-start infinite;
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+/* Modal Dialog Styles (Native HTML5 Dialog) */
+dialog[open] {
+  animation: modal-fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+dialog::backdrop {
+  background-color: rgba(9, 18, 28, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Toast Notification for Clipboard Copy */
+#copy-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+#copy-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Pulse animation for Status Indicator */
+.status-pulse {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--brand-lime);
+}
+
+.status-pulse::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--brand-lime);
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Responsive View Transitions & Image Handling */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Motion Preferences Respect (Accessibility Requirement) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .status-pulse::after {
+    display: none;
+  }
+
+  .terminal-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

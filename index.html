@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdlhamed Abdlrady — Front-End Developer. Building modern web experiences with clean code, responsive layouts, and attention to detail.">
+  <meta name="theme-color" content="#0D1B2A">
+  <meta name="color-scheme" content="dark">
+  <title>Abdlhamed Abdlrady — Front-End Developer • Developer's Workshop</title>
+
+  <!-- Google Fonts: Space Grotesk (Editorial) + Inter (Body) + JetBrains Mono (Technical) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0D1B2A',
+              surface: '#112236',
+              elevated: '#162B44',
+              highlight: '#1D3554',
+              border: '#1E3A5F'
+            },
+            workshop: {
+              green: '#2E7D32',
+              lime: '#8BC34A',
+              yellow: '#FFC107',
+              slate: '#475569',
+              muted: '#94A3B8',
+              dim: '#64748B',
+              offwhite: '#F5F7FA'
+            }
+          },
+          fontFamily: {
+            editorial: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Workshop Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#0D1B2A] text-[#F5F7FA] font-body selection:bg-[#2E7D32] selection:text-white">
+
+  <!-- ========================================================================= -->
+  <!-- 1. MINIMAL STICKY NAVIGATION                                              -->
+  <!-- ========================================================================= -->
+  <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-5 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        
+        <!-- Brand Mark -->
+        <a href="#hero" class="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-[#8BC34A] rounded-sm">
+          <div class="font-editorial text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-[#8BC34A] transition-colors">
+            ABDLHAMED<span class="text-[#8BC34A]">.</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-[#112236] border border-[#1E3A5F] rounded-full text-[11px] font-mono text-[#8BC34A]">
+            <span class="status-pulse"></span>
+            <span>AVAILABLE FOR WORK</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Items -->
+        <nav class="hidden md:flex items-center space-x-7 text-xs font-mono tracking-widest uppercase">
+          <a href="#work" class="nav-link text-[#94A3B8] hover:text-[#8BC34A] transition-colors py-1">WORK</a>
+          <a href="#about" class="nav-link text-[#94A3B8] hover:text-[#8BC34A] transition-colors py-1">ABOUT</a>
+          <a href="#skills" class="nav-link text-[#94A3B8] hover:text-[#8BC34A] transition-colors py-1">SKILLS</a>
+          <a href="#journey" class="nav-link text-[#94A3B8] hover:text-[#8BC34A] transition-colors py-1">JOURNEY</a>
+          <a href="#contact" class="nav-link text-[#94A3B8] hover:text-[#8BC34A] transition-colors py-1">CONTACT</a>
+        </nav>
+
+        <!-- Right Side: Let's Talk CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/qr/DW2VJG5JJRINO1" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-[#112236] hover:bg-[#2E7D32] text-[#8BC34A] hover:text-white border border-[#1E3A5F] hover:border-[#2E7D32] text-xs font-mono font-semibold tracking-wider rounded-sm transition-all focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+            <span>LET'S TALK</span>
+            <span class="text-[#FFC107]">→</span>
+          </a>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-btn" 
+                  type="button" 
+                  class="md:hidden p-2 text-[#94A3B8] hover:text-white focus-visible:outline-2 focus-visible:outline-[#8BC34A] rounded-sm"
+                  aria-label="Open navigation menu" 
+                  aria-expanded="false" 
+                  aria-controls="mobile-menu-drawer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Backdrop -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-[#060D15]/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"></div>
+
+  <!-- Mobile Menu Drawer Panel -->
+  <div id="mobile-menu-drawer" 
+       class="fixed top-0 right-0 w-full max-w-xs h-full bg-[#0D1B2A] border-l border-[#1E3A5F] z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-between p-6 overflow-y-auto">
+    
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-[#1E3A5F]">
+        <div class="font-editorial text-lg font-bold text-white">
+          ABDLHAMED<span class="text-[#8BC34A]">.</span>
+        </div>
+        <button id="close-menu-btn" 
+                type="button" 
+                class="p-2 text-[#94A3B8] hover:text-white focus-visible:outline-2 focus-visible:outline-[#8BC34A]"
+                aria-label="Close navigation menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="py-4">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#112236] border border-[#1E3A5F] rounded-full text-xs font-mono text-[#8BC34A] mb-6">
+          <span class="status-pulse"></span>
+          <span>AVAILABLE FOR WORK</span>
+        </div>
+
+        <nav class="flex flex-col space-y-4 text-sm font-mono tracking-wider">
+          <a href="#work" class="mobile-nav-link text-[#F5F7FA] hover:text-[#8BC34A] py-1 transition-colors">02 / WORK</a>
+          <a href="#about" class="mobile-nav-link text-[#F5F7FA] hover:text-[#8BC34A] py-1 transition-colors">01 / ABOUT</a>
+          <a href="#skills" class="mobile-nav-link text-[#F5F7FA] hover:text-[#8BC34A] py-1 transition-colors">03 / SKILLS</a>
+          <a href="#journey" class="mobile-nav-link text-[#F5F7FA] hover:text-[#8BC34A] py-1 transition-colors">04 / JOURNEY</a>
+          <a href="#contact" class="mobile-nav-link text-[#F5F7FA] hover:text-[#8BC34A] py-1 transition-colors">05 / CONTACT</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-[#1E3A5F] space-y-4">
+      <a href="https://wa.me/qr/DW2VJG5JJRINO1" 
+         target="_blank" 
+         rel="noopener noreferrer" 
+         class="w-full flex items-center justify-center gap-2 py-3 bg-[#2E7D32] hover:bg-[#256629] text-white text-xs font-mono font-semibold tracking-wider rounded-sm transition-all">
+        <span>LET'S TALK ON WHATSAPP</span>
+        <span class="text-[#FFC107]">→</span>
+      </a>
+      
+      <div class="text-[11px] font-mono text-[#64748B] text-center">
+        Cairo, Egypt • Front-End Developer
+      </div>
+    </div>
+
+  </div>
+
+  <main>
+    <!-- ========================================================================= -->
+    <!-- 2. HERO SECTION: DEVELOPER'S WORKSHOP                                     -->
+    <!-- ========================================================================= -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 bg-workshop-grid overflow-hidden border-b border-[#1E3A5F]/60">
+      
+      <!-- Ambient Blueprint Glow Behind Workshop -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#2E7D32]/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Editorial Headline & Introduction (Cols 1-7) -->
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            
+            <!-- Eyebrow Tag -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#112236] border border-[#1E3A5F] rounded-sm text-xs font-mono text-[#8BC34A] tracking-wider mb-6 w-fit">
+              <span class="text-[#FFC107]">■</span>
+              <span>FRONT-END DEVELOPER • CAIRO, EG</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05] mb-6">
+              BUILDING<br>
+              <span class="text-white">DIGITAL</span><br>
+              <span class="text-[#8BC34A]">EXPERIENCES</span>
+            </h1>
+
+            <!-- Supporting Text -->
+            <p class="text-[#F5F7FA] text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-xl mb-8">
+              I build modern web experiences with clean code, responsive layouts, and attention to the details that make interfaces feel right.
+            </p>
+
+            <!-- Call to Actions -->
+            <div class="flex flex-wrap items-center gap-4 mb-10">
+              <a href="#work" 
+                 class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#2E7D32] hover:bg-[#256629] text-white text-xs sm:text-sm font-mono font-semibold tracking-wider rounded-sm transition-all shadow-lg shadow-[#2E7D32]/20 focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+                <span>EXPLORE MY WORK</span>
+                <span>↓</span>
+              </a>
+
+              <a href="#contact" 
+                 class="inline-flex items-center gap-2 px-5 py-3.5 bg-[#112236] hover:bg-[#162B44] text-[#F5F7FA] hover:text-[#8BC34A] border border-[#1E3A5F] text-xs sm:text-sm font-mono font-medium tracking-wider rounded-sm transition-all focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+                <span>LET'S TALK</span>
+                <span class="text-[#FFC107]">→</span>
+              </a>
+            </div>
+
+            <!-- Signature Concept Marker -->
+            <div class="pt-6 border-t border-[#1E3A5F]/70 flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-mono font-semibold tracking-widest text-[#94A3B8]">
+              <span>BUILD</span>
+              <span class="text-[#FFC107] text-[10px]">●</span>
+              <span>TEST</span>
+              <span class="text-[#FFC107] text-[10px]">●</span>
+              <span>BREAK</span>
+              <span class="text-[#FFC107] text-[10px]">●</span>
+              <span>FIX</span>
+              <span class="text-[#FFC107] text-[10px]">●</span>
+              <span class="text-[#8BC34A]">SHIP</span>
+            </div>
+
+          </div>
+
+          <!-- Developer Workshop Terminal Window (Cols 8-12) -->
+          <div class="lg:col-span-5">
+            <div class="terminal-window rounded-md overflow-hidden workshop-cadre">
+              
+              <!-- Terminal Header Bar -->
+              <div class="terminal-header px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-[#E06C75]/80 inline-block"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#E5C07B]/80 inline-block"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#98C379]/80 inline-block"></span>
+                </div>
+                <div class="text-[11px] font-mono text-[#64748B] flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-[#8BC34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span>abdlhamed@workshop: ~</span>
+                </div>
+                <div class="text-[10px] font-mono text-[#8BC34A]">BASH</div>
+              </div>
+
+              <!-- Terminal Dynamic Content -->
+              <div id="terminal-content" class="p-5 min-h-[260px] sm:min-h-[290px] flex flex-col justify-start space-y-2 bg-[#08111A]">
+                <!-- Initial content loaded via terminal.js -->
+              </div>
+
+              <!-- Terminal Status Footer -->
+              <div class="px-4 py-2 bg-[#0A1624] border-t border-[#1E3A5F] flex items-center justify-between text-[11px] font-mono text-[#64748B]">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#8BC34A]"></span>
+                  ACTIVE DEV SESSION
+                </span>
+                <span>UTF-8 • LINUX/WIN</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 3. SECTION 01 / ABOUT                                                     -->
+    <!-- ========================================================================= -->
+    <section id="about" class="py-24 border-b border-[#1E3A5F]/60 relative bg-[#0D1B2A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex items-center gap-3 mb-12">
+          <span class="font-mono text-sm font-bold tracking-widest text-[#8BC34A]">01 /</span>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold tracking-tight text-white uppercase">ABOUT</h2>
+          <div class="flex-1 h-[1px] bg-[#1E3A5F] ml-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Editorial Typography & Story (Cols 1-7) -->
+          <div class="lg:col-span-7">
+            
+            <h3 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-8">
+              I build interfaces.<br>
+              I test them.<br>
+              I break them.<br>
+              <span class="text-[#8BC34A]">Then I make them better.</span>
+            </h3>
+
+            <div class="space-y-6 text-[#F5F7FA] text-base lg:text-lg leading-relaxed">
+              <p>
+                I'm <strong class="text-white font-semibold">Abdlhamed Abdlrady</strong>, a Front-End Developer focused on building modern, responsive and user-friendly web experiences. I enjoy turning ideas into interfaces, working with modern front-end technologies, and continuously improving how things look, behave, and feel.
+              </p>
+              <p class="text-[#94A3B8] text-sm lg:text-base">
+                I believe that front-end development is where design meets engineering discipline. Rather than relying on heavy templates or bloated codebases, I focus on writing semantic markup, crafting resilient responsive layouts, and engineering subtle micro-interactions that make websites engaging and effortless to navigate.
+              </p>
+            </div>
+
+            <!-- Factual Discipline Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-[#1E3A5F]">
+              <div class="p-4 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+                <span class="block text-[11px] font-mono text-[#8BC34A] uppercase tracking-wider mb-1">DISCIPLINE</span>
+                <span class="block font-editorial text-base font-bold text-white">Front-End Dev</span>
+                <span class="block text-xs text-[#94A3B8] mt-0.5">Semantic Web Standards</span>
+              </div>
+
+              <div class="p-4 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+                <span class="block text-[11px] font-mono text-[#8BC34A] uppercase tracking-wider mb-1">METHODOLOGY</span>
+                <span class="block font-editorial text-base font-bold text-white">Mobile-First</span>
+                <span class="block text-xs text-[#94A3B8] mt-0.5">Responsive & Accessible</span>
+              </div>
+
+              <div class="p-4 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+                <span class="block text-[11px] font-mono text-[#8BC34A] uppercase tracking-wider mb-1">MINDSET</span>
+                <span class="block font-editorial text-base font-bold text-white">Growth & Craft</span>
+                <span class="block text-xs text-[#94A3B8] mt-0.5">Building & Exploring</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Intentional Visual Placeholder & Workshop Card (Cols 8-12) -->
+          <div class="lg:col-span-5">
+            <div class="workshop-cadre rounded-md overflow-hidden border border-[#1E3A5F] bg-[#112236] p-2">
+              
+              <div class="relative aspect-[4/5] rounded overflow-hidden bg-[#0D1B2A]">
+                <!-- Deliberate Visual Placeholder SVG -->
+                <img src="assets/images/profile/profile.jpg" 
+                     alt="Real Photo Placeholder - Abdlhamed Abdlrady Front-End Developer" 
+                     class="w-full h-full object-cover">
+              </div>
+
+              <!-- Cadre Subtext Information -->
+              <div class="p-4 bg-[#0E1B2B] border-t border-[#1E3A5F] flex items-center justify-between text-xs font-mono">
+                <span class="text-[#94A3B8]">AUTHENTIC DEV PROFILE</span>
+                <span class="text-[#8BC34A] flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#8BC34A]"></span> VERIFIED ID
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 4. SIGNATURE BUILD / TEST / BREAK / FIX / SHIP SECTION                    -->
+    <!-- ========================================================================= -->
+    <section class="py-24 bg-[#091522] border-b border-[#1E3A5F]/60 bg-workshop-dots">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#112236] border border-[#1E3A5F] rounded-sm text-xs font-mono text-[#8BC34A] tracking-wider mb-4">
+            <span>ENGINEERING PHILOSOPHY</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+            HOW I APPROACH WORK
+          </h2>
+          <p class="text-[#94A3B8] text-base lg:text-lg">
+            A deliberate cycle turning ideas into resilient, production-ready interfaces through constant interrogation and refinement.
+          </p>
+        </div>
+
+        <!-- 5-Step Editorial Flow -->
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          
+          <!-- Step 1: BUILD -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm relative group hover:border-[#2E7D32] transition-colors">
+            <div class="font-mono text-xs font-bold text-[#8BC34A] mb-3">01 // STEP</div>
+            <h3 class="font-editorial text-2xl font-bold text-white mb-2">BUILD</h3>
+            <p class="text-xs font-mono text-[#8BC34A] mb-3">Turning ideas into interfaces.</p>
+            <p class="text-sm text-[#F5F7FA] leading-relaxed">
+              Structuring semantic HTML5, translating visual hierarchy with clean Tailwind tokens, and establishing scalable UI components.
+            </p>
+          </div>
+
+          <!-- Step 2: TEST -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm relative group hover:border-[#2E7D32] transition-colors">
+            <div class="font-mono text-xs font-bold text-[#8BC34A] mb-3">02 // STEP</div>
+            <h3 class="font-editorial text-2xl font-bold text-white mb-2">TEST</h3>
+            <p class="text-xs font-mono text-[#8BC34A] mb-3">Checking behavior & usability.</p>
+            <p class="text-sm text-[#F5F7FA] leading-relaxed">
+              Verifying touch targets, responsive breakpoints across diverse viewports, contrast compliance, and interaction feedback.
+            </p>
+          </div>
+
+          <!-- Step 3: BREAK -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm relative group hover:border-[#2E7D32] transition-colors">
+            <div class="font-mono text-xs font-bold text-[#FFC107] mb-3">03 // STEP</div>
+            <h3 class="font-editorial text-2xl font-bold text-white mb-2">BREAK</h3>
+            <p class="text-xs font-mono text-[#FFC107] mb-3">Finding the weak points.</p>
+            <p class="text-sm text-[#F5F7FA] leading-relaxed">
+              Stress-testing edge cases: long text strings, extreme viewport resizing, slow connection throttling, and broken user inputs.
+            </p>
+          </div>
+
+          <!-- Step 4: FIX -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm relative group hover:border-[#2E7D32] transition-colors">
+            <div class="font-mono text-xs font-bold text-[#8BC34A] mb-3">04 // STEP</div>
+            <h3 class="font-editorial text-2xl font-bold text-white mb-2">FIX</h3>
+            <p class="text-xs font-mono text-[#8BC34A] mb-3">Refining implementation & feel.</p>
+            <p class="text-sm text-[#F5F7FA] leading-relaxed">
+              Eliminating layout shifts, polishing typography transitions, optimizing asset loading, and ensuring complete keyboard focus loops.
+            </p>
+          </div>
+
+          <!-- Step 5: SHIP -->
+          <div class="p-6 bg-[#112236] border border-[#2E7D32] rounded-sm relative group bg-gradient-to-b from-[#112236] to-[#142A1D] transition-colors">
+            <div class="font-mono text-xs font-bold text-[#8BC34A] mb-3">05 // STEP</div>
+            <h3 class="font-editorial text-2xl font-bold text-white mb-2">SHIP</h3>
+            <p class="text-xs font-mono text-[#8BC34A] mb-3">Deploying with confidence.</p>
+            <p class="text-sm text-[#F5F7FA] leading-relaxed">
+              Publishing clean, accessible, maintainable code to production environments ready for real human users.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 5. SECTION 02 / SELECTED WORK                                             -->
+    <!-- ========================================================================= -->
+    <section id="work" class="py-24 border-b border-[#1E3A5F]/60 bg-[#0D1B2A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm font-bold tracking-widest text-[#8BC34A]">02 /</span>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold tracking-tight text-white uppercase">SELECTED WORK</h2>
+          <div class="flex-1 h-[1px] bg-[#1E3A5F] ml-4"></div>
+        </div>
+
+        <p class="text-[#94A3B8] text-base lg:text-lg max-w-2xl mb-16">
+          An editorial archive of real web projects, commercial platforms, and front-end user experience experiments.
+        </p>
+
+        <!-- Dynamic Editorial Projects Container (Populated via js/projects.js) -->
+        <div id="projects-grid">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 6. SECTION 03 / TOOLBOX                                                   -->
+    <!-- ========================================================================= -->
+    <section id="skills" class="py-24 border-b border-[#1E3A5F]/60 bg-[#0A1624]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm font-bold tracking-widest text-[#8BC34A]">03 /</span>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold tracking-tight text-white uppercase">TOOLBOX</h2>
+          <div class="flex-1 h-[1px] bg-[#1E3A5F] ml-4"></div>
+        </div>
+
+        <p class="text-[#94A3B8] text-base lg:text-lg max-w-2xl mb-16">
+          Technologies and tools I actively use to construct, test, and ship responsive front-end interfaces. Honest proficiencies without arbitrary percentage bars or fake metrics.
+        </p>
+
+        <!-- Categorized Grid (No Percentages) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Category 1: FRONT-END CORE -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1E3A5F]">
+              <h3 class="font-editorial text-lg font-bold text-white tracking-wide">FRONT-END CORE</h3>
+              <span class="text-xs font-mono text-[#8BC34A]">STANDARDS</span>
+            </div>
+            <p class="text-xs text-[#94A3B8] mb-4">Core web languages and script architecture.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">HTML5</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">CSS3</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">JavaScript ES6+</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">TypeScript</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">React.js</span>
+            </div>
+          </div>
+
+          <!-- Category 2: STYLING & ARCHITECTURE -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1E3A5F]">
+              <h3 class="font-editorial text-lg font-bold text-white tracking-wide">STYLING & LAYOUT</h3>
+              <span class="text-xs font-mono text-[#8BC34A]">SYSTEMS</span>
+            </div>
+            <p class="text-xs text-[#94A3B8] mb-4">Modern CSS toolchains and responsive fluid design.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">Tailwind CSS</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Bootstrap</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Sass / SCSS</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">Responsive Web Design</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">CSS Grid & Flexbox</span>
+            </div>
+          </div>
+
+          <!-- Category 3: DEVELOPER TOOLS -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1E3A5F]">
+              <h3 class="font-editorial text-lg font-bold text-white tracking-wide">DEVELOPER TOOLS</h3>
+              <span class="text-xs font-mono text-[#8BC34A]">WORKFLOW</span>
+            </div>
+            <p class="text-xs text-[#94A3B8] mb-4">Version control, package managers, and runtime tools.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">Git</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">GitHub</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">npm</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Vite</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">VS Code</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Chrome DevTools</span>
+            </div>
+          </div>
+
+          <!-- Category 4: APIS & DATA -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1E3A5F]">
+              <h3 class="font-editorial text-lg font-bold text-white tracking-wide">APIS & INTEGRATION</h3>
+              <span class="text-xs font-mono text-[#8BC34A]">DATA</span>
+            </div>
+            <p class="text-xs text-[#94A3B8] mb-4">Connecting front-ends to asynchronous web services.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">REST APIs</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Fetch API</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#8BC34A] rounded-sm">Axios</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">JSON Data Parsing</span>
+            </div>
+          </div>
+
+          <!-- Category 5: CURRENTLY EXPLORING (Spans 2 cols on lg) -->
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border md:col-span-2 lg:col-span-2">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1E3A5F]">
+              <h3 class="font-editorial text-lg font-bold text-white tracking-wide">CURRENTLY EXPLORING</h3>
+              <span class="text-xs font-mono text-[#FFC107]">IN PROGRESS</span>
+            </div>
+            <p class="text-xs text-[#94A3B8] mb-4">Active learning trajectory and adjacent technical disciplines.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#FFC107] rounded-sm">React Router</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#FFC107] rounded-sm">React Hooks</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#FFC107] rounded-sm">Next.js</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Software Testing</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">SQL Server</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Java</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Cybersecurity</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">AI Tools</span>
+              <span class="px-3 py-1.5 bg-[#0D1B2A] border border-[#1E3A5F] text-xs font-mono text-[#F5F7FA] rounded-sm">Data Analysis</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 7. SERVICES SECTION                                                       -->
+    <!-- ========================================================================= -->
+    <section class="py-24 border-b border-[#1E3A5F]/60 bg-[#0D1B2A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#112236] border border-[#1E3A5F] rounded-sm text-xs font-mono text-[#8BC34A] tracking-wider mb-4">
+            <span>CLIENT CAPABILITIES</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+            SERVICES & DELIVERABLES
+          </h2>
+          <p class="text-[#94A3B8] text-base lg:text-lg">
+            Practical front-end solutions for companies, entrepreneurs, and agencies requiring clean execution without backend overhead claims.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Service 1 -->
+          <div class="p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#8BC34A] tracking-widest block mb-4">01 // DEVELOPMENT</span>
+              <h3 class="font-editorial text-2xl font-bold text-white mb-3">Front-End Website Development</h3>
+              <p class="text-[#F5F7FA] text-sm lg:text-base leading-relaxed mb-6">
+                Modern responsive websites using semantic HTML, CSS, JavaScript, and modern front-end practices. Built with structured markup and zero unneeded bloat.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] pt-4 border-t border-[#1E3A5F]">
+              Deliverables: HTML5 / Tailwind / Vanilla JS / React
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#8BC34A] tracking-widest block mb-4">02 // COMMERCIAL</span>
+              <h3 class="font-editorial text-2xl font-bold text-white mb-3">Business & Landing Pages</h3>
+              <p class="text-[#F5F7FA] text-sm lg:text-base leading-relaxed mb-6">
+                Professional landing pages and business websites focused on clear presentation, responsive design, and direct client contact pathways (WhatsApp, email, custom proposal flows).
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] pt-4 border-t border-[#1E3A5F]">
+              Deliverables: Conversion Layouts / Lead Gen / Mobile Ready
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#8BC34A] tracking-widest block mb-4">03 // DESIGN-TO-CODE</span>
+              <h3 class="font-editorial text-2xl font-bold text-white mb-3">UI Implementation</h3>
+              <p class="text-[#F5F7FA] text-sm lg:text-base leading-relaxed mb-6">
+                Turning approved design mockups into pixel-accurate, fully responsive front-end interfaces that match the visual intent and interaction expectations.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] pt-4 border-t border-[#1E3A5F]">
+              Deliverables: Figma to HTML / Responsive CSS / Micro-interactions
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs font-bold text-[#8BC34A] tracking-widest block mb-4">04 // REFACTORING</span>
+              <h3 class="font-editorial text-2xl font-bold text-white mb-3">Website Improvements</h3>
+              <p class="text-[#F5F7FA] text-sm lg:text-base leading-relaxed mb-6">
+                Improving layout structure, fixing broken responsiveness on mobile screens, enhancing accessibility, and cleaning up front-end issues on existing sites.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] pt-4 border-t border-[#1E3A5F]">
+              Deliverables: Bug Fixes / Mobile Optimization / Speed Audit
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 8. SECTION 04 / JOURNEY & VERIFIED TRAINING                               -->
+    <!-- ========================================================================= -->
+    <section id="journey" class="py-24 border-b border-[#1E3A5F]/60 bg-[#091522]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm font-bold tracking-widest text-[#8BC34A]">04 /</span>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold tracking-tight text-white uppercase">JOURNEY & TRAINING</h2>
+          <div class="flex-1 h-[1px] bg-[#1E3A5F] ml-4"></div>
+        </div>
+
+        <p class="text-[#94A3B8] text-base lg:text-lg max-w-2xl mb-16">
+          Factual training milestones, formal diplomas, and active technical initiatives. No fabricated awards, clients, or corporate claims.
+        </p>
+
+        <!-- Editorial Timeline -->
+        <div class="space-y-8 relative before:absolute before:inset-0 before:left-4 md:before:left-8 before:w-[1px] before:bg-[#1E3A5F]">
+          
+          <!-- Milestone 1: DEPI (2026 — Present) -->
+          <div class="relative pl-12 md:pl-20">
+            <!-- Timeline Marker Dot -->
+            <div class="absolute left-2.5 md:left-6.5 top-1.5 w-3 h-3 rounded-full bg-[#8BC34A] ring-4 ring-[#091522] -translate-x-1/2"></div>
+            
+            <div class="p-6 md:p-8 bg-[#112236] border border-[#2E7D32] rounded-sm workshop-border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-mono text-[#8BC34A] tracking-wider uppercase font-semibold">2026 — PRESENT</span>
+                <span class="px-2.5 py-0.5 bg-[#2E7D32]/30 border border-[#2E7D32] text-[#8BC34A] text-[11px] font-mono rounded-full flex items-center gap-1.5">
+                  <span class="status-pulse"></span> IN PROGRESS
+                </span>
+              </div>
+              <h3 class="font-editorial text-xl md:text-2xl font-bold text-white mb-1">Digital Egypt Pioneers Initiative (DEPI)</h3>
+              <h4 class="text-sm font-mono text-[#8BC34A] mb-3">Front-End MERN Stack Training</h4>
+              <p class="text-[#F5F7FA] text-sm md:text-base leading-relaxed">
+                Comprehensive training initiative focusing on modern front-end architecture, React component design, full-stack JavaScript fundamentals, and scalable development practices.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 2: ITI React (2026) -->
+          <div class="relative pl-12 md:pl-20">
+            <div class="absolute left-2.5 md:left-6.5 top-1.5 w-3 h-3 rounded-full bg-[#334155] ring-4 ring-[#091522] -translate-x-1/2"></div>
+            
+            <div class="p-6 md:p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-mono text-[#94A3B8] tracking-wider uppercase font-semibold">2026</span>
+                <span class="text-xs font-mono text-[#94A3B8]">COMPLETED TRAINING</span>
+              </div>
+              <h3 class="font-editorial text-xl md:text-2xl font-bold text-white mb-1">Information Technology Institute (ITI)</h3>
+              <h4 class="text-sm font-mono text-[#8BC34A] mb-3">Front-End React Training</h4>
+              <p class="text-[#F5F7FA] text-sm md:text-base leading-relaxed">
+                Intensive front-end curriculum centered around React.js, component architecture, hooks, state management, and modern JavaScript standards.
+              </p>
+            </div>
+          </div>
+
+          <!-- Milestone 3: SEF Academy React Diploma (2026 - Verified Certificate) -->
+          <div class="relative pl-12 md:pl-20">
+            <div class="absolute left-2.5 md:left-6.5 top-1.5 w-3 h-3 rounded-full bg-[#FFC107] ring-4 ring-[#091522] -translate-x-1/2"></div>
+            
+            <div class="p-6 md:p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-mono text-[#FFC107] tracking-wider uppercase font-semibold">2026 // VERIFIED DIPLOMA</span>
+                <span class="px-2.5 py-0.5 bg-[#FFC107]/20 border border-[#FFC107]/50 text-[#FFC107] text-[11px] font-mono rounded-full font-bold">
+                  GRADE: 97.63% (5 MONTHS)
+                </span>
+              </div>
+              <h3 class="font-editorial text-xl md:text-2xl font-bold text-white mb-1">SEF Academy</h3>
+              <h4 class="text-sm font-mono text-[#8BC34A] mb-3">Front-end Web Development Diploma (React JS)</h4>
+              <p class="text-[#F5F7FA] text-sm md:text-base leading-relaxed mb-5">
+                Comprehensive diploma completing 5 months of hands-on front-end web engineering, resulting in a verified graduation score of 97.63%. Student ID: 284222000742.
+              </p>
+              
+              <!-- Direct Action: View Real Certificate -->
+              <button type="button" 
+                      class="view-certificate-btn inline-flex items-center gap-2 px-4 py-2 bg-[#162B44] hover:bg-[#1D3554] text-[#8BC34A] hover:text-white border border-[#1E3A5F] text-xs font-mono font-medium rounded-sm transition-all focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>INSPECT VERIFIED CERTIFICATE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Milestone 4: ITI UI/UX Design (2025) -->
+          <div class="relative pl-12 md:pl-20">
+            <div class="absolute left-2.5 md:left-6.5 top-1.5 w-3 h-3 rounded-full bg-[#334155] ring-4 ring-[#091522] -translate-x-1/2"></div>
+            
+            <div class="p-6 md:p-8 bg-[#112236] border border-[#1E3A5F] rounded-sm workshop-border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-mono text-[#94A3B8] tracking-wider uppercase font-semibold">2025</span>
+                <span class="text-xs font-mono text-[#94A3B8]">COMPLETED TRAINING</span>
+              </div>
+              <h3 class="font-editorial text-xl md:text-2xl font-bold text-white mb-1">Information Technology Institute (ITI)</h3>
+              <h4 class="text-sm font-mono text-[#8BC34A] mb-3">UI/UX Design Training</h4>
+              <p class="text-[#F5F7FA] text-sm md:text-base leading-relaxed">
+                Design foundations covering user persona analysis, information architecture, wireframing, color theory, and responsive interface workflows.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 9. SECTION: CURRENTLY IN THE WORKSHOP                                     -->
+    <!-- ========================================================================= -->
+    <section class="py-20 bg-[#0D1B2A] border-b border-[#1E3A5F]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#112236] border border-[#1E3A5F] rounded-sm text-xs font-mono text-[#8BC34A] tracking-wider mb-3">
+            <span>LIVE STATUS</span>
+          </div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-white">
+            CURRENTLY IN THE WORKSHOP
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+            <span class="text-xs font-mono font-bold text-[#8BC34A] uppercase tracking-wider block mb-2">BUILDING</span>
+            <h4 class="font-editorial text-lg font-bold text-white mb-2">Real-World Interfaces</h4>
+            <p class="text-xs lg:text-sm text-[#94A3B8] leading-relaxed">
+              Personal projects, client-ready websites, and front-end architectures using clean semantic markup and modern styling.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+            <span class="text-xs font-mono font-bold text-[#8BC34A] uppercase tracking-wider block mb-2">LEARNING</span>
+            <h4 class="font-editorial text-lg font-bold text-white mb-2">React & Next.js</h4>
+            <p class="text-xs lg:text-sm text-[#94A3B8] leading-relaxed">
+              Modern React patterns, component lifecycles, state hooks, Next.js server components, and API integration.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+            <span class="text-xs font-mono font-bold text-[#8BC34A] uppercase tracking-wider block mb-2">TESTING</span>
+            <h4 class="font-editorial text-lg font-bold text-white mb-2">Software Testing</h4>
+            <p class="text-xs lg:text-sm text-[#94A3B8] leading-relaxed">
+              Software testing fundamentals, learning how to systematically identify, isolate, document, and report edge-case defects.
+            </p>
+          </div>
+
+          <div class="p-6 bg-[#112236] border border-[#1E3A5F] rounded-sm">
+            <span class="text-xs font-mono font-bold text-[#8BC34A] uppercase tracking-wider block mb-2">EXPLORING</span>
+            <h4 class="font-editorial text-lg font-bold text-white mb-2">Adjacent Technologies</h4>
+            <p class="text-xs lg:text-sm text-[#94A3B8] leading-relaxed">
+              AI developer tooling, data analysis foundations, and web security basics to enhance engineering breadth.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 10. WORK WITH ME / FREELANCE PROFILES                                     -->
+    <!-- ========================================================================= -->
+    <section class="py-24 bg-[#091522] border-b border-[#1E3A5F]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-16">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#112236] border border-[#1E3A5F] rounded-sm text-xs font-mono text-[#8BC34A] tracking-wider mb-4">
+            <span>FREELANCE PLATFORMS</span>
+          </div>
+          <h2 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+            WORK WITH ME
+          </h2>
+          <p class="text-[#94A3B8] text-base lg:text-lg">
+            I am available for front-end development, business websites, and UI implementation. Hire me directly via WhatsApp or through certified regional freelance marketplaces.
+          </p>
+        </div>
+
+        <!-- Freelance Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- WhatsApp Direct -->
+          <a href="https://wa.me/qr/DW2VJG5JJRINO1" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="p-6 bg-[#112236] border-2 border-[#2E7D32] hover:border-[#8BC34A] rounded-sm transition-all group flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-sm bg-[#2E7D32]/20 border border-[#2E7D32] flex items-center justify-center text-[#8BC34A]">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.587 1.761.884 2.791.884h.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.77-5.769-5.77zm3.377 8.215c-.145.408-.846.777-1.182.825-.336.048-.775.075-2.222-.505-1.745-.7-2.872-2.47-2.959-2.586-.087-.116-.71-1.025-.71-1.954 0-.93.488-1.385.662-1.574.174-.189.38-.236.507-.236.126 0 .254 0 .365.006.118.006.277-.044.433.332.16.386.547 1.332.595 1.43.048.098.08.213.016.34-.064.127-.096.206-.19.317-.095.111-.2.247-.286.332-.095.095-.195.198-.084.389.111.19.493.813 1.057 1.316.726.647 1.338.848 1.528.943.19.095.302.079.413-.048.111-.127.476-.555.603-.745.127-.19.254-.158.428-.095.174.063 1.11.523 1.301.618.19.095.317.143.365.222.048.079.048.46-.097.868z"/>
+                  </svg>
+                </span>
+                <span class="text-[10px] font-mono font-bold text-[#8BC34A] bg-[#2E7D32]/20 px-2 py-0.5 border border-[#2E7D32] rounded">FASTEST</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-white mb-1 group-hover:text-[#8BC34A] transition-colors">WhatsApp Direct</h3>
+              <p class="text-xs text-[#94A3B8] leading-relaxed mb-4">
+                Instant project discussion, quote inquiries, and rapid consultations.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#8BC34A] flex items-center gap-1">
+              <span>OPEN CHAT</span> <span>→</span>
+            </div>
+          </a>
+
+          <!-- Mostaql -->
+          <a href="https://mostaql.com/u/Abdlhamed2004" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="p-6 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] rounded-sm transition-all group flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-sm bg-[#0D1B2A] border border-[#1E3A5F] flex items-center justify-center text-white font-mono font-bold text-sm">
+                  MQ
+                </span>
+                <span class="text-[10px] font-mono text-[#94A3B8] bg-[#0D1B2A] px-2 py-0.5 border border-[#1E3A5F] rounded">VERIFIED</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-white mb-1 group-hover:text-[#8BC34A] transition-colors">Mostaql</h3>
+              <p class="text-xs text-[#94A3B8] leading-relaxed mb-4">
+                Leading freelance platform across the Arab world with milestone escrow.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] group-hover:text-[#8BC34A] flex items-center gap-1 transition-colors">
+              <span>VIEW PROFILE</span> <span>→</span>
+            </div>
+          </a>
+
+          <!-- Nafezly -->
+          <a href="https://nafezly.com/u/Abdlhamed_Abdlrady" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="p-6 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] rounded-sm transition-all group flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-sm bg-[#0D1B2A] border border-[#1E3A5F] flex items-center justify-center text-white font-mono font-bold text-sm">
+                  NF
+                </span>
+                <span class="text-[10px] font-mono text-[#94A3B8] bg-[#0D1B2A] px-2 py-0.5 border border-[#1E3A5F] rounded">VERIFIED</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-white mb-1 group-hover:text-[#8BC34A] transition-colors">Nafezly</h3>
+              <p class="text-xs text-[#94A3B8] leading-relaxed mb-4">
+                Verified regional freelance marketplace with structured project workflows.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] group-hover:text-[#8BC34A] flex items-center gap-1 transition-colors">
+              <span>VIEW PROFILE</span> <span>→</span>
+            </div>
+          </a>
+
+          <!-- Khamsat -->
+          <a href="https://khamsat.com/user/abdlhamed_a" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="p-6 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] rounded-sm transition-all group flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-sm bg-[#0D1B2A] border border-[#1E3A5F] flex items-center justify-center text-white font-mono font-bold text-sm">
+                  KH
+                </span>
+                <span class="text-[10px] font-mono text-[#94A3B8] bg-[#0D1B2A] px-2 py-0.5 border border-[#1E3A5F] rounded">MICRO</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-white mb-1 group-hover:text-[#8BC34A] transition-colors">Khamsat</h3>
+              <p class="text-xs text-[#94A3B8] leading-relaxed mb-4">
+                Focused micro-services for front-end tasks, bug fixing, and landing pages.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-[#94A3B8] group-hover:text-[#8BC34A] flex items-center gap-1 transition-colors">
+              <span>VIEW SERVICES</span> <span>→</span>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 11. SECTION 05 / CONTACT                                                  -->
+    <!-- ========================================================================= -->
+    <section id="contact" class="py-24 border-b border-[#1E3A5F]/60 bg-[#0D1B2A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm font-bold tracking-widest text-[#8BC34A]">05 /</span>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold tracking-tight text-white uppercase">CONTACT</h2>
+          <div class="flex-1 h-[1px] bg-[#1E3A5F] ml-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Contact Narrative & Triggers (Cols 1-6) -->
+          <div class="lg:col-span-6">
+            <h3 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">
+              HAVE AN IDEA?
+            </h3>
+            <p class="font-editorial text-xl sm:text-2xl text-[#8BC34A] font-semibold mb-6">
+              Let's build something useful together.
+            </p>
+            <p class="text-[#F5F7FA] text-base lg:text-lg leading-relaxed mb-8">
+              Have a project in mind, need a modern website, or want to discuss a front-end collaboration? Get in touch directly via WhatsApp or email.
+            </p>
+
+            <!-- Direct Contact Methods -->
+            <div class="space-y-4 mb-8">
+              
+              <!-- WhatsApp Primary -->
+              <a href="https://wa.me/qr/DW2VJG5JJRINO1" 
+                 target="_blank" 
+                 rel="noopener noreferrer" 
+                 class="flex items-center justify-between p-4 bg-[#112236] border border-[#2E7D32] hover:border-[#8BC34A] rounded-sm group transition-all">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded bg-[#2E7D32]/20 flex items-center justify-center text-[#8BC34A]">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.587 1.761.884 2.791.884h.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.77-5.769-5.77zm3.377 8.215c-.145.408-.846.777-1.182.825-.336.048-.775.075-2.222-.505-1.745-.7-2.872-2.47-2.959-2.586-.087-.116-.71-1.025-.71-1.954 0-.93.488-1.385.662-1.574.174-.189.38-.236.507-.236.126 0 .254 0 .365.006.118.006.277-.044.433.332.16.386.547 1.332.595 1.43.048.098.08.213.016.34-.064.127-.096.206-.19.317-.095.111-.2.247-.286.332-.095.095-.195.198-.084.389.111.19.493.813 1.057 1.316.726.647 1.338.848 1.528.943.19.095.302.079.413-.048.111-.127.476-.555.603-.745.127-.19.254-.158.428-.095.174.063 1.11.523 1.301.618.19.095.317.143.365.222.048.079.048.46-.097.868z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="block text-[11px] font-mono text-[#8BC34A] uppercase">WHATSAPP INSTANT</span>
+                    <span class="font-mono text-sm text-white font-medium">Message via QR/Link</span>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-[#8BC34A] group-hover:translate-x-1 transition-transform">LAUNCH →</span>
+              </a>
+
+              <!-- Email Direct -->
+              <div class="flex items-center justify-between p-4 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] rounded-sm group transition-all">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded bg-[#162B44] flex items-center justify-center text-[#8BC34A]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="block text-[11px] font-mono text-[#94A3B8] uppercase">EMAIL ADDRESS</span>
+                    <a href="mailto:abdalhamedabass@gmail.com" class="font-mono text-sm text-white font-medium hover:text-[#8BC34A]">abdalhamedabass@gmail.com</a>
+                  </div>
+                </div>
+                <button type="button" 
+                        class="copy-email-btn px-2.5 py-1 bg-[#162B44] hover:bg-[#1D3554] text-[#8BC34A] border border-[#1E3A5F] text-[11px] font-mono rounded"
+                        title="Copy email to clipboard">
+                  COPY
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Professional Links -->
+            <div class="pt-6 border-t border-[#1E3A5F] flex flex-wrap items-center gap-3">
+              <a href="https://github.com/AbdlhamedA1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] text-xs font-mono text-[#F5F7FA] rounded-sm transition-colors">GitHub</a>
+              <a href="https://linkedin.com/in/abdlhamed-abdlrady" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] text-xs font-mono text-[#F5F7FA] rounded-sm transition-colors">LinkedIn</a>
+              <a href="https://mostaql.com/u/Abdlhamed2004" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] text-xs font-mono text-[#F5F7FA] rounded-sm transition-colors">Mostaql</a>
+              <a href="https://nafezly.com/u/Abdlhamed_Abdlrady" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] text-xs font-mono text-[#F5F7FA] rounded-sm transition-colors">Nafezly</a>
+              <a href="https://khamsat.com/user/abdlhamed_a" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#112236] border border-[#1E3A5F] hover:border-[#8BC34A] text-xs font-mono text-[#F5F7FA] rounded-sm transition-colors">Khamsat</a>
+            </div>
+
+          </div>
+
+          <!-- Streamlined Quick Inquiry Form (Cols 7-12) -->
+          <div class="lg:col-span-6">
+            <div class="workshop-cadre rounded-md p-6 sm:p-8 bg-[#112236] border border-[#1E3A5F]">
+              
+              <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#1E3A5F]">
+                <h4 class="font-editorial text-lg font-bold text-white tracking-wide">QUICK INQUIRY DRAFT</h4>
+                <span class="text-[11px] font-mono text-[#8BC34A]">ONE-CLICK DISPATCH</span>
+              </div>
+
+              <form id="quick-inquiry-form" class="space-y-4">
+                <div>
+                  <label for="inquiry-name" class="block text-xs font-mono text-[#94A3B8] uppercase mb-1.5">YOUR NAME</label>
+                  <input type="text" 
+                         id="inquiry-name" 
+                         required 
+                         placeholder="e.g. Sarah Jenkins" 
+                         class="w-full px-3.5 py-2.5 bg-[#0D1B2A] border border-[#1E3A5F] focus:border-[#8BC34A] text-white text-sm rounded-sm font-body">
+                </div>
+
+                <div>
+                  <label for="inquiry-type" class="block text-xs font-mono text-[#94A3B8] uppercase mb-1.5">PROJECT REQUIREMENT</label>
+                  <select id="inquiry-type" 
+                          class="w-full px-3.5 py-2.5 bg-[#0D1B2A] border border-[#1E3A5F] focus:border-[#8BC34A] text-white text-sm rounded-sm font-body">
+                    <option value="Front-End Website Development">Front-End Website Development</option>
+                    <option value="Business & Landing Pages">Business & Landing Page</option>
+                    <option value="Figma/Design to UI Implementation">Figma to Code Implementation</option>
+                    <option value="Website Improvements & Bug Fixing">Website Improvements & Optimization</option>
+                    <option value="Other Project Discussion">Other Technical Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="inquiry-message" class="block text-xs font-mono text-[#94A3B8] uppercase mb-1.5">BRIEF PROJECT SUMMARY</label>
+                  <textarea id="inquiry-message" 
+                            rows="4" 
+                            required 
+                            placeholder="Share a brief overview of what you want to build or improve..." 
+                            class="w-full px-3.5 py-2.5 bg-[#0D1B2A] border border-[#1E3A5F] focus:border-[#8BC34A] text-white text-sm rounded-sm font-body resize-none"></textarea>
+                </div>
+
+                <div class="pt-2">
+                  <button type="submit" 
+                          class="w-full flex items-center justify-center gap-2 py-3.5 bg-[#2E7D32] hover:bg-[#256629] text-white text-xs font-mono font-semibold tracking-wider rounded-sm transition-all focus-visible:outline-2 focus-visible:outline-[#8BC34A]">
+                    <span>DISPATCH VIA WHATSAPP</span>
+                    <span class="text-[#FFC107]">→</span>
+                  </button>
+                  <p class="text-[11px] font-mono text-[#64748B] text-center mt-2">
+                    Pre-formats your message into WhatsApp for immediate communication.
+                  </p>
+                </div>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- 12. FOOTER                                                                -->
+  <!-- ========================================================================= -->
+  <footer class="py-16 bg-[#08111A] border-t border-[#1E3A5F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Philosophy Banner -->
+      <div class="pb-10 mb-10 border-b border-[#1E3A5F]/70 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="font-mono text-sm sm:text-base font-bold tracking-widest text-[#94A3B8] flex items-center gap-2">
+          <span>BUILD</span>
+          <span class="text-[#FFC107]">.</span>
+          <span>TEST</span>
+          <span class="text-[#FFC107]">.</span>
+          <span>BREAK</span>
+          <span class="text-[#FFC107]">.</span>
+          <span>FIX</span>
+          <span class="text-[#FFC107]">.</span>
+          <span class="text-[#8BC34A]">SHIP</span>
+        </div>
+
+        <div class="text-xs font-mono text-[#64748B]">
+          Made with HTML • Tailwind CSS • Vanilla JavaScript
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="text-xs font-mono text-[#94A3B8] text-center md:text-left">
+          © 2026 Abdlhamed Abdlrady • All rights reserved.
+        </div>
+
+        <!-- Verified Links -->
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-mono">
+          <a href="https://linkedin.com/in/abdlhamed-abdlrady" target="_blank" rel="noopener noreferrer" class="text-[#94A3B8] hover:text-[#8BC34A] transition-colors">LinkedIn</a>
+          <a href="https://github.com/AbdlhamedA1" target="_blank" rel="noopener noreferrer" class="text-[#94A3B8] hover:text-[#8BC34A] transition-colors">GitHub</a>
+          <a href="https://wa.me/qr/DW2VJG5JJRINO1" target="_blank" rel="noopener noreferrer" class="text-[#94A3B8] hover:text-[#8BC34A] transition-colors">WhatsApp</a>
+          <a href="https://mostaql.com/u/Abdlhamed2004" target="_blank" rel="noopener noreferrer" class="text-[#94A3B8] hover:text-[#8BC34A] transition-colors">Mostaql</a>
+          <a href="https://nafezly.com/u/Abdlhamed_Abdlrady" target="_blank" rel="noopener noreferrer" class="text-[#94A3B8] hover:text-[#8BC34A] transition-colors">Nafezly</a>
+          <a href="https://khamsat.com/user/abdlhamed_a" target="_blank" rel="noopener noreferrer" class="text-[#94A3B8] hover:text-[#8BC34A] transition-colors">Khamsat</a>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: PROJECT DETAIL EXPERIENCE                                          -->
+  <!-- ========================================================================= -->
+  <dialog id="project-detail-modal" class="p-0 bg-transparent max-w-4xl w-[92vw] rounded-md backdrop:bg-[#060D15]/85 backdrop:backdrop-blur-md">
+    <div class="relative bg-[#0D1B2A] border border-[#1E3A5F] rounded-md shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      
+      <!-- Modal Top Window Bar -->
+      <div class="px-5 py-3.5 bg-[#0B1724] border-b border-[#1E3A5F] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#E06C75]/80"></span>
+          <span class="w-3 h-3 rounded-full bg-[#E5C07B]/80"></span>
+          <span class="w-3 h-3 rounded-full bg-[#98C379]/80"></span>
+          <span class="ml-2 font-mono text-xs text-[#64748B]">INSPECT // PROJECT_SPECIFICATION</span>
+        </div>
+        
+        <button id="modal-close-btn" 
+                type="button" 
+                class="p-1.5 text-[#94A3B8] hover:text-white focus-visible:outline-2 focus-visible:outline-[#8BC34A] rounded"
+                aria-label="Close project modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body (Injected dynamically) -->
+      <div id="modal-body" class="p-6 lg:p-8 overflow-y-auto">
+        <!-- Content from js/projects.js -->
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: VERIFIED CERTIFICATE VIEWER                                        -->
+  <!-- ========================================================================= -->
+  <dialog id="certificate-modal" class="p-0 bg-transparent max-w-3xl w-[92vw] rounded-md backdrop:bg-[#060D15]/85 backdrop:backdrop-blur-md">
+    <div class="relative bg-[#0D1B2A] border border-[#1E3A5F] rounded-md shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      
+      <div class="px-5 py-3.5 bg-[#0B1724] border-b border-[#1E3A5F] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#8BC34A]"></span>
+          <span class="font-mono text-xs text-[#F5F7FA] font-semibold">VERIFIED CERTIFICATE // SEF ACADEMY</span>
+        </div>
+        
+        <button id="close-cert-btn" 
+                type="button" 
+                class="p-1.5 text-[#94A3B8] hover:text-white focus-visible:outline-2 focus-visible:outline-[#8BC34A] rounded"
+                aria-label="Close certificate modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="border border-[#1E3A5F] rounded overflow-hidden bg-black">
+          <img src="assets/images/certificates/sef-academy-react-diploma.jpg" 
+               alt="SEF Academy Certificate of Completion — The Front-end web development Diploma (React JS) — Abdlhamed Abdlrady Abass" 
+               class="w-full h-auto">
+        </div>
+        
+        <div class="p-4 bg-[#112236] border border-[#1E3A5F] rounded text-xs font-mono space-y-1">
+          <div class="text-[#8BC34A] font-bold">STUDENT: ABDLHAMED ABDLRADY ABASS</div>
+          <div class="text-[#F5F7FA]">PROGRAM: THE FRONT-END WEB DEVELOPMENT DIPLOMA (REACT JS)</div>
+          <div class="text-[#94A3B8]">SCORE: 97.63% • DURATION: 5 MONTHS • STUDENT ID: 284222000742</div>
+        </div>
+      </div>
+
+    </div>
+  </dialog>
+
+  <!-- ========================================================================= -->
+  <!-- TOAST NOTIFICATION CONTAINER                                              -->
+  <!-- ========================================================================= -->
+  <div id="copy-toast" class="bg-[#112236] border border-[#8BC34A] text-white px-5 py-3 rounded-sm shadow-xl font-mono text-xs flex items-center gap-2">
+    <span class="text-[#8BC34A]">●</span>
+    <span id="toast-message">Notification message</span>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>
