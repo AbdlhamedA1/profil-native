@@ -186,8 +186,32 @@ const PORTFOLIO_DATA = {
           ]
         },
         {
-          id: 'abdlhamed-portfolio',
+          id: 'adidas-landing',
           num: '04',
+          title: 'Adidas Landing Page',
+          category: 'Landing Page',
+          shortDesc: 'An Adidas-inspired responsive landing page built with HTML5 and CSS3 as part of front-end development training.',
+          fullDesc: 'An Adidas-inspired responsive landing page built with HTML5 and CSS3 as part of front-end development training. It uses a structured page layout with modern CSS styling to create a clean, visually engaging interface, and applies responsive design techniques for consistent presentation across different screen sizes.',
+          role: 'Front-End Development',
+          technology: ['HTML5', 'CSS3'],
+          focus: ['Landing Page', 'Responsive Design', 'CSS Styling'],
+          image: 'assets/images/projects/adidas-landing.png',
+          liveUrl: 'https://abdlhameda1.github.io/project-1-new/',
+          githubUrl: 'https://github.com/AbdlhamedA1',
+          gallery: [
+            'assets/images/projects/adidas-landing.png'
+          ],
+          highlights: [
+            'Structured landing page layout with modern CSS styling',
+            'Responsive design techniques for consistent presentation across screen sizes',
+            'Built as part of front-end development training'
+          ],
+          isDemo: true,
+          note: 'This is a front-end practice project inspired by the Adidas brand, built for training purposes. It is not affiliated with Adidas.'
+        },
+        {
+          id: 'abdlhamed-portfolio',
+          num: '05',
           title: 'Abdlhamed Portfolio',
           category: 'Personal Portfolio',
           shortDesc: 'A personal portfolio website designed to showcase my journey, front-end skills, and selected web projects through a clean and responsive interface.',
@@ -222,7 +246,7 @@ const PORTFOLIO_DATA = {
           {
             title: 'STYLING & ARCHITECTURE',
             description: 'Modern CSS toolchains, preprocessors, and responsive design systems.',
-            skills: ['Tailwind CSS', 'Bootstrap', 'Sass / SCSS', 'Responsive Web Design', 'CSS Grid & Flexbox']
+            skills: ['Tailwind CSS', 'Bootstrap', 'Sass / SCSS', 'Responsive Web Design', 'CSS Grid & Flexbox', 'Framer Motion', 'UI/UX']
           },
           {
             title: 'DEVELOPER TOOLS',
@@ -237,7 +261,7 @@ const PORTFOLIO_DATA = {
           {
             title: 'CURRENTLY EXPLORING',
             description: 'Active learning trajectory and adjacent technical disciplines.',
-            skills: ['React Router', 'React Hooks', 'Next.js', 'Software Testing', 'SQL Server', 'Java', 'Cybersecurity', 'AI', 'Data Analysis']
+            skills: ['React Router', 'React Hooks', 'Next.js', 'Node.js', 'NestJS', 'MongoDB', 'Software Testing', 'SQL Server', 'Java', 'Cybersecurity', 'AI', 'Data Analysis']
           }
         ]
       },
@@ -283,10 +307,12 @@ const PORTFOLIO_DATA = {
             isCurrent: true
           },
           {
-            period: '2026',
+            period: 'Jul — Aug 2026',
             institution: 'Information Technology Institute (ITI)',
-            track: 'Front-End React Training',
-            desc: 'Intensive front-end curriculum centered around React.js, component architecture, state management, and modern JavaScript standards.',
+            track: 'Web Development Using React JS (Summer Course, Sohag Branch)',
+            desc: 'Intensive 144-hour summer course (12 July to 13 August 2026) covering HTML5, Bootstrap, ES.Next, React JS, client-side technologies, freelancing fundamentals, and generative AI, AI agents and workflow automation.',
+            hasCertificate: true,
+            certificateImage: 'assets/images/certificates/iti-react-web-development-summer-course.jpg',
             isCurrent: false
           },
           {
@@ -299,10 +325,30 @@ const PORTFOLIO_DATA = {
             isCurrent: false
           },
           {
-            period: '2025',
+            period: 'Sep 2025',
+            institution: 'Microsoft',
+            track: 'Microsoft Certified: Security, Compliance, and Identity Fundamentals',
+            desc: 'Earned on 11 September 2025 by passing the SC-900 exam with 840 out of 1000 (required: 700). Skills measured: security, compliance, and identity concepts; Microsoft Entra capabilities; Microsoft security solutions; and Microsoft compliance solutions.',
+            hasCertificate: true,
+            certificateImage: 'assets/images/certificates/microsoft-certified-sc-900.jpg',
+            isCurrent: false
+          },
+          {
+            period: 'Aug — Sep 2025',
             institution: 'Information Technology Institute (ITI)',
-            track: 'UI/UX Design Training',
-            desc: 'Foundational training in design thinking, wireframing, typography, color theory, and user journey mapping.',
+            track: 'UI/UX Development (Summer Course, Sohag Branch)',
+            desc: '120-hour summer course (12 August to 10 September 2025) covering HTML/CSS, HTML5, JavaScript fundamentals, responsive web design, Illustrator, Photoshop, introduction to UI/UX, and Figma.',
+            hasCertificate: true,
+            certificateImage: 'assets/images/certificates/iti-uiux-development-summer-course.jpg',
+            isCurrent: false
+          },
+          {
+            period: 'May 2025',
+            institution: 'Cisco Networking Academy',
+            track: 'CCNA: Introduction to Networks',
+            desc: 'Course-completion certificate for CCNA: Introduction to Networks, delivered through the Cisco Networking Academy program by MOHE 26 - Egyptian E-Learning University. Completed 10 May 2025.',
+            hasCertificate: true,
+            certificateImage: 'assets/images/certificates/cisco-ccna-introduction-to-networks.png',
             isCurrent: false
           }
         ]

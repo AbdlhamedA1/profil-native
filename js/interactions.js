@@ -47,8 +47,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeCertBtn = document.getElementById('close-cert-btn');
   let certLastFocus = null;
 
-  const openCertificate = () => {
+  const openCertificate = (btn) => {
     if (!certModal) return;
+    if (btn && btn.dataset.certImage) {
+      const img = document.getElementById('cert-modal-img');
+      const title = document.getElementById('cert-modal-title');
+      const program = document.getElementById('cert-modal-program');
+      const details = document.getElementById('cert-modal-details');
+      if (img) { img.src = btn.dataset.certImage; img.alt = btn.dataset.certAlt || ''; }
+      if (title) title.textContent = btn.dataset.certTitle || ('CERTIFICATE // ' + (btn.dataset.certSource || ''));
+      if (program) program.textContent = 'PROGRAM: ' + (btn.dataset.certProgram || '');
+      if (details) details.textContent = btn.dataset.certDetails || '';
+    }
     certLastFocus = document.activeElement;
     if (typeof certModal.showModal === 'function') {
       certModal.showModal();
@@ -73,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
   openCertBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openCertificate();
+      openCertificate(btn);
     });
   });
 
